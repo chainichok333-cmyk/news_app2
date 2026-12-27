@@ -1,0 +1,30 @@
+name: web
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.x'
+          channel: stable
+      - run: flutter create --platforms web --project-name news_app .
+      - run: |
+          sed -i 's/fit: BoxFit.cover,/fit: BoxFit.cover, webHtmlElementStrategy: WebHtmlElementStrategy.fallback,/' lib/presentation/widgets.dart
+      - run: flutter pub get
+      - run: flutter build web --release --base-href "/news_app2/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - id: deploy
+        uses: actions/deploy-pages@v4
