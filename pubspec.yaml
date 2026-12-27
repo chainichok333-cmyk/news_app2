@@ -1,0 +1,17 @@
+name: news_app
+description: Новости (вариант 5)
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.4.0
+  flutter_bloc: ^9.1.0
+  shared_preferences: ^2.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
